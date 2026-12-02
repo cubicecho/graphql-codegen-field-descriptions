@@ -112,12 +112,20 @@ function collect(
  *
  * Output shape: `{ TypeName: { fieldName: description } }`.
  */
+/**
+ * Drop keys whose value is `undefined` so they don't wipe defaults when spread
+ * over {@link DEFAULTS}. `validate` already treats `undefined` as absent.
+ */
+function withoutUndefined(config: FieldDescriptionsPluginConfig): FieldDescriptionsPluginConfig {
+  return Object.fromEntries(Object.entries(config).filter(([, value]) => value !== undefined));
+}
+
 export const plugin: PluginFunction<FieldDescriptionsPluginConfig> = (
   schema: GraphQLSchema,
   _documents: Types.DocumentFile[],
   rawConfig: FieldDescriptionsPluginConfig = {},
 ): string => {
-  const config = { ...DEFAULTS, ...rawConfig };
+  const config = { ...DEFAULTS, ...withoutUndefined(rawConfig) };
   const entries = collect(schema, config);
 
   const body = entries

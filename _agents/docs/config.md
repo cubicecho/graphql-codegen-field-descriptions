@@ -33,7 +33,7 @@ export default config;
 | `includeInputObjects` | `false` | Include input object types |
 | `asConst` | `true` | Emit `as const`: values are string literal types and the map is readonly |
 
-To keep a default, leave the key out. Passing `undefined` overrides it: `exportName: undefined` emits `export const undefined`.
+To keep a default, leave the key out or pass `undefined`.
 
 ## Names are checked
 

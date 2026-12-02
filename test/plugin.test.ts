@@ -149,6 +149,23 @@ describe('plugin', () => {
     expect(output).not.toContain('as const');
   });
 
+  it('keeps defaults when options are explicitly undefined', () => {
+    const output = run(SCHEMA, {
+      exportName: undefined,
+      typeName: undefined,
+      includeInterfaces: undefined,
+      includeInputObjects: undefined,
+      asConst: undefined,
+    });
+
+    expect(output).toContain('export const FieldDescriptions = {');
+    expect(output).toContain('export type FieldDescriptionMap = typeof FieldDescriptions;');
+    expect(output).toContain('"Node": {');
+    expect(output).not.toContain('ItemFilter');
+    expect(output).toContain('} as const;');
+    expect(output).not.toContain('export const undefined');
+  });
+
   it('omits the type alias when typeName is false', () => {
     expect(run(SCHEMA, { typeName: false })).not.toContain('export type');
   });
